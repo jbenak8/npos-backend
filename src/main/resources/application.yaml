@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  banner:
+    location: static/banner.txt
+
+  main:
+    banner-mode: console
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/nPos
+    username: npos
+    password: nPos123
+    hikari:
+      schema: nbo
+
+  session:
+    jdbc:
+      initialize-schema: always
+
+  application:
+    name: '@project.name@'
+    version: '@project.version@'
+
+  liquibase:
+    change-log: classpath:/db/changelog/changelog-master.xml
+
+  web:
+    error:
+      include-message: always
+
+app:
+  max-page-size: 100
+
+info:
+  title: nPOS Backoffice Backend server
+  name: '@project.name@'
+  description: '@project.description@'
+  version: '@project.version@'

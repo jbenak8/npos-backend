@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="0.0.0-1" author="Jan Benák">
+        <createSequence incrementBy="50" sequenceName="revinfo_seq" startValue="1"/>
+    </changeSet>
+    <changeSet id="0.0.0-2" author="Jan Benák">
+        <createTable tableName="countries">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_countries"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="common_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="official_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="in_eu" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-3" author="Jan Benák">
+        <createTable tableName="countries_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_countries_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_countries_aud"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="common_name" type="VARCHAR(255)"/>
+            <column name="official_name" type="VARCHAR(255)"/>
+            <column name="in_eu" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-4" author="Jan Benák">
+        <createTable tableName="country_currencies">
+            <column name="country_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-5" author="Jan Benák">
+        <createTable tableName="country_currencies_aud">
+            <column name="country_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_country_currencies_aud"/>
+            </column>
+            <column name="currency_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_country_currencies_aud"/>
+            </column>
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_country_currencies_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-6" author="Jan Benák">
+        <createTable tableName="currencies">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_currencies"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="symbol" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="acceptable" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="billing_currency" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-7" author="Jan Benák">
+        <createTable tableName="currencies_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_currencies_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_currencies_aud"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="symbol" type="VARCHAR(255)"/>
+            <column name="acceptable" type="BOOLEAN"/>
+            <column name="billing_currency" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-8" author="Jan Benák">
+        <createTable tableName="document_numbering">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_numbering"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="prefix" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="suffix" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="length" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="count_from" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-9" author="Jan Benák">
+        <createTable tableName="document_numbering_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_numbering_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_numbering_aud"/>
+            </column>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="prefix" type="VARCHAR(255)"/>
+            <column name="suffix" type="VARCHAR(255)"/>
+            <column name="length" type="INT"/>
+            <column name="count_from" type="INT"/>
+            <column name="account" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-10" author="Jan Benák">
+        <createTable tableName="functions">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_functions"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="oid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="function_classpath" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-11" author="Jan Benák">
+        <createTable tableName="functions_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_functions_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_functions_aud"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="description" type="oid"/>
+            <column name="function_classpath" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-12" author="Jan Benák">
+        <createTable tableName="measure_units">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_measure_units"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="unit" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-13" author="Jan Benák">
+        <createTable tableName="measure_units_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_measure_units_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_measure_units_aud"/>
+            </column>
+            <column name="unit" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-14" author="Jan Benák">
+        <createTable tableName="revinfo">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_revinfo"/>
+            </column>
+            <column name="revtstmp" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-15" author="Jan Benák">
+        <createTable tableName="role_functions">
+            <column name="function_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-16" author="Jan Benák">
+        <createTable tableName="role_functions_aud">
+            <column name="function_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_role_functions_aud"/>
+            </column>
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_role_functions_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="role_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_role_functions_aud"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-17" author="Jan Benák">
+        <createTable tableName="roles">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_roles"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="oid"/>
+            <column name="active" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-18" author="Jan Benák">
+        <createTable tableName="roles_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_roles_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_roles_aud"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="description" type="oid"/>
+            <column name="active" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-19" author="Jan Benák">
+        <createTable tableName="user_roles">
+            <column name="role_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-20" author="Jan Benák">
+        <createTable tableName="user_roles_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_roles_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="role_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_roles_aud"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_roles_aud"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-21" author="Jan Benák">
+        <createTable tableName="users">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_users"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="username" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="active" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="locked" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="surname" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone" type="VARCHAR(255)"/>
+            <column name="last_login" type="DATETIME"/>
+            <column name="failed_login_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="note" type="oid"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-22" author="Jan Benák">
+        <createTable tableName="users_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_users_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_users_aud"/>
+            </column>
+            <column name="username" type="VARCHAR(255)"/>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="active" type="BOOLEAN"/>
+            <column name="locked" type="BOOLEAN"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="surname" type="VARCHAR(255)"/>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="phone" type="VARCHAR(255)"/>
+            <column name="last_login" type="DATETIME"/>
+            <column name="failed_login_count" type="INT"/>
+            <column name="note" type="oid"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-23" author="Jan Benák">
+        <createTable tableName="vat">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_vat"/>
+            </column>
+            <column name="created_at" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="DATETIME"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rate" type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="effective_from" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="effective_to" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-24" author="Jan Benák">
+        <createTable tableName="vat_aud">
+            <column name="rev" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_vat_aud"/>
+            </column>
+            <column name="revtype" type="SMALLINT"/>
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_vat_aud"/>
+            </column>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="rate" type="DECIMAL"/>
+            <column name="effective_from" type="DATETIME"/>
+            <column name="effective_to" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="0.0.0-25" author="Jan Benák">
+        <addUniqueConstraint columnNames="code" constraintName="uc_countries_code" tableName="countries"/>
+    </changeSet>
+    <changeSet id="0.0.0-26" author="Jan Benák">
+        <addUniqueConstraint columnNames="name" constraintName="uc_countries_name" tableName="countries"/>
+    </changeSet>
+    <changeSet id="0.0.0-27" author="Jan Benák">
+        <addUniqueConstraint columnNames="code" constraintName="uc_currencies_code" tableName="currencies"/>
+    </changeSet>
+    <changeSet id="0.0.0-28" author="Jan Benák">
+        <addUniqueConstraint columnNames="type" constraintName="uc_document_numbering_type"
+                             tableName="document_numbering"/>
+    </changeSet>
+    <changeSet id="0.0.0-29" author="Jan Benák">
+        <addUniqueConstraint columnNames="function_classpath" constraintName="uc_functions_function_classpath"
+                             tableName="functions"/>
+    </changeSet>
+    <changeSet id="0.0.0-30" author="Jan Benák">
+        <addUniqueConstraint columnNames="name" constraintName="uc_functions_name" tableName="functions"/>
+    </changeSet>
+    <changeSet id="0.0.0-31" author="Jan Benák">
+        <addUniqueConstraint columnNames="name" constraintName="uc_measure_units_name" tableName="measure_units"/>
+    </changeSet>
+    <changeSet id="0.0.0-32" author="Jan Benák">
+        <addUniqueConstraint columnNames="unit" constraintName="uc_measure_units_unit" tableName="measure_units"/>
+    </changeSet>
+    <changeSet id="0.0.0-33" author="Jan Benák">
+        <addUniqueConstraint columnNames="name" constraintName="uc_roles_name" tableName="roles"/>
+    </changeSet>
+    <changeSet id="0.0.0-34" author="Jan Benák">
+        <addUniqueConstraint columnNames="username" constraintName="uc_users_username" tableName="users"/>
+    </changeSet>
+    <changeSet id="0.0.0-35" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="countries_aud"
+                                 constraintName="FK_COUNTRIES_AUD_ON_REV" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-36" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="currencies_aud"
+                                 constraintName="FK_CURRENCIES_AUD_ON_REV" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-37" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="document_numbering_aud"
+                                 constraintName="FK_DOCUMENT_NUMBERING_AUD_ON_REV" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-38" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="functions_aud"
+                                 constraintName="FK_FUNCTIONS_AUD_ON_REV" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-39" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="measure_units_aud"
+                                 constraintName="FK_MEASURE_UNITS_AUD_ON_REV" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-40" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="roles_aud" constraintName="FK_ROLES_AUD_ON_REV"
+                                 referencedColumnNames="rev" referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-41" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="users_aud" constraintName="FK_USERS_AUD_ON_REV"
+                                 referencedColumnNames="rev" referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-42" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="vat_aud" constraintName="FK_VAT_AUD_ON_REV"
+                                 referencedColumnNames="rev" referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-43" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="country_id" baseTableName="country_currencies"
+                                 constraintName="fk_coucur_on_country_entity" referencedColumnNames="id"
+                                 referencedTableName="countries"/>
+    </changeSet>
+    <changeSet id="0.0.0-44" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="currency_id" baseTableName="country_currencies"
+                                 constraintName="fk_coucur_on_currency_entity" referencedColumnNames="id"
+                                 referencedTableName="currencies"/>
+    </changeSet>
+    <changeSet id="0.0.0-45" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="country_currencies_aud"
+                                 constraintName="fk_country_currencies_aud_on_rev" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-46" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="role_functions_aud"
+                                 constraintName="fk_role_functions_aud_on_rev" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-47" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="function_id" baseTableName="role_functions"
+                                 constraintName="fk_rolfun_on_functions" referencedColumnNames="id"
+                                 referencedTableName="functions"/>
+    </changeSet>
+    <changeSet id="0.0.0-48" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="role_functions"
+                                 constraintName="fk_rolfun_on_role" referencedColumnNames="id"
+                                 referencedTableName="roles"/>
+    </changeSet>
+    <changeSet id="0.0.0-49" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="rev" baseTableName="user_roles_aud"
+                                 constraintName="fk_user_roles_aud_on_rev" referencedColumnNames="rev"
+                                 referencedTableName="revinfo"/>
+    </changeSet>
+    <changeSet id="0.0.0-50" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="user_roles" constraintName="fk_userol_on_role"
+                                 referencedColumnNames="id" referencedTableName="roles"/>
+    </changeSet>
+    <changeSet id="0.0.0-51" author="Jan Benák">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_roles"
+                                 constraintName="fk_userol_on_user_entity" referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+
+</databaseChangeLog>
