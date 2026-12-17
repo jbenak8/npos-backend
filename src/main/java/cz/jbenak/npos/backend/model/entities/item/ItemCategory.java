@@ -54,6 +54,7 @@ public class ItemCategory extends AbstractAuditableEntity<String> {
      * If parent category has null value, child category can have any type of items.
      * </p>
      */
+    @Enumerated(EnumType.STRING)
     @Column(name = "parent_item_type")
     private ItemType parentItemType;
 

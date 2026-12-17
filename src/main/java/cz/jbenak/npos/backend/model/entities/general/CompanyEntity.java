@@ -18,13 +18,25 @@ import java.util.UUID;
 @NoArgsConstructor
 @Audited
 @Entity
-@Table(name = "company")
+@Table(name = "company",
+        check = @CheckConstraint(name = "ck_company_single_record", constraint = "id = '" + CompanyEntity.COMPANY_ID_VALUE + "'"))
 public class CompanyEntity extends AbstractAuditableEntity<UUID> {
+
+    static final String COMPANY_ID_VALUE = "00000000-0000-0000-0000-000000000001";
+
+    /**
+     * Identifier of the company record.
+     * <p>
+     * The company defines the business as such, so exactly one record can exist. The identifier is therefore fixed
+     * and the table accepts no other value, see the check constraint of the table.
+     * </p>
+     */
+    public static final UUID COMPANY_ID = UUID.fromString(COMPANY_ID_VALUE);
 
     @Id
     @Column(name = "id", nullable = false, unique = true)
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @Builder.Default
+    private UUID id = COMPANY_ID;
 
     @NonNull
     @Column(name = "name", nullable = false)
@@ -58,7 +70,7 @@ public class CompanyEntity extends AbstractAuditableEntity<UUID> {
 
     @NonNull
     @Column(name = "street", nullable = false)
-    private String email;
+    private String street;
 
     @NonNull
     @Column(name = "city", nullable = false)
@@ -77,6 +89,10 @@ public class CompanyEntity extends AbstractAuditableEntity<UUID> {
     @NonNull
     @Column(name = "phone", nullable = false)
     private String phone;
+
+    @NonNull
+    @Column(name = "email", nullable = false)
+    private String email;
 
     @NonNull
     @Column(name = "website", nullable = false)

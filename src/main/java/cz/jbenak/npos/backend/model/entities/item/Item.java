@@ -39,6 +39,7 @@ public class Item extends AbstractAuditableEntity<String> {
 
     @NonNull
     @Column(name = "type", nullable = false)
+    @Enumerated(EnumType.STRING)
     private ItemType type;
 
     @ManyToOne

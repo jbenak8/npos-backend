@@ -4,6 +4,7 @@ import cz.jbenak.npos.backend.model.entities.general.CountryEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.envers.Audited;
 
 import java.util.UUID;
 
@@ -13,8 +14,10 @@ import java.util.UUID;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@Audited
 @Entity
-@Table(name = "addresses")
+@Table(name = "addresses",
+        indexes = @Index(name = "idx_addresses_partner_id", columnList = "partner_id"))
 public class AddressEntity extends AbstractAuditableEntity<UUID> {
 
     @Id

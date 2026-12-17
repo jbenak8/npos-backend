@@ -52,7 +52,8 @@ public class CountryEntity extends AbstractAuditableEntity<UUID> {
     @JoinTable(
             name = "country_currencies",
             joinColumns = @JoinColumn(name = "country_id"),
-            inverseJoinColumns = @JoinColumn(name = "currency_id")
+            inverseJoinColumns = @JoinColumn(name = "currency_id"),
+            indexes = @Index(name = "idx_country_currencies_country_id", columnList = "country_id")
     )
     @ToString.Exclude
     private List<CurrencyEntity> currencies;

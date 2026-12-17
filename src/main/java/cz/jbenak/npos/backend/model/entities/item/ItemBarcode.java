@@ -17,7 +17,8 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @Audited
 @Entity
-@Table(name = "item_barcode")
+@Table(name = "item_barcode",
+        indexes = @Index(name = "idx_item_barcode_item_id", columnList = "item_id"))
 public class ItemBarcode extends AbstractAuditableEntity<String> {
 
     @Id

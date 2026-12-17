@@ -43,7 +43,8 @@ public class Role extends AbstractAuditableEntity<UUID> {
     @JoinTable(
             name = "role_functions",
             joinColumns = @JoinColumn(name = "role_id"),
-            inverseJoinColumns = @JoinColumn(name = "function_id")
+            inverseJoinColumns = @JoinColumn(name = "function_id"),
+            indexes = @Index(name = "idx_role_functions_role_id", columnList = "role_id")
     )
     @ToString.Exclude
     private List<Functions> allowedFunctions;
